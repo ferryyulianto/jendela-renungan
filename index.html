@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jendela Renungan</title>
-<meta name="claude:search" content="Jurnal renungan interaktif pendamping buku Sifat Manusia menurut Al-Qur’an. Pembaca memilih bab, menulis jawaban latihan, menandai rencana tujuh hari, lalu menyalin atau menyimpan jurnalnya. Tampilannya ilustrasi jendela lengkung dengan warna berbeda tiap bab. Nama lain: buku harian, workbook, lembar refleksi.">
+<meta name="claude:search" content="Jurnal renungan interaktif pendamping buku Sifat Manusia menurut Al-Qur’an. Pembaca menulis jawaban latihan satu bab, kembali membaca bab berikutnya di buku, menandai rencana tujuh hari, lalu mengunduh jurnalnya sebagai PDF. Tampilannya ilustrasi jendela lengkung dengan warna berbeda tiap bab. Nama lain: buku harian, workbook, lembar refleksi.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#15182a);--ink:light-dark(#1b2030,#f3eee6);--soft:light-dark(#5b6070,#b9bccb);--line:light-dark(#8b8f9c,#7a7f95);--field:light-dark(#fff,#1f2338)}
@@ -9,19 +9,13 @@
 body{--m:#b5482b;--d:#4a1f1a;--p:#f6d8bd;--t:light-dark(var(--m),var(--p));margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
 body[data-v="bab-2"]{--m:#33508f;--d:#141d3f;--p:#f3cdb8}body[data-v="bab-3"]{--m:#a82f38;--d:#26101f;--p:#f2c3a2}body[data-v="bab-4"]{--m:#1f6b5c;--d:#0d3331;--p:#f4e6b4}body[data-v="jurnal"]{--m:#33508f;--d:#141d3f;--p:#f3cdb8}
 *{box-sizing:border-box;min-width:0}
-h1,h2,h3,button,label,nav,.ui{font-family:"Schibsted Grotesk",system-ui,sans-serif}
+h1,h2,h3,button,label,.ui{font-family:"Schibsted Grotesk",system-ui,sans-serif}
 h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800;margin:0;text-wrap:balance}h2{font-size:26px;line-height:1.15;font-weight:800;margin:0 0 16px}
 .w{max-width:1080px;margin:auto;padding-inline:max(5vw,18px)}
 :focus-visible{outline:3px solid var(--t);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body data-v="bab-1">
-<style>
-nav{background:var(--d);position:sticky;top:0;z-index:5}nav .w{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
-nav a{flex:1 0 auto;min-height:44px;display:grid;place-items:center;padding:0 14px;border-radius:22px;color:#fff;text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
-nav a[aria-current]{background:var(--p);color:var(--d);font-weight:800}nav a:focus-visible{outline-color:#fff;outline-offset:-3px}
-</style>
-<nav aria-label="Pilih bab"><div class="w" id="nav"></div></nav>
 <style>
 header{background:var(--p);color:var(--d);overflow:hidden}header .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end}
 header .tx{padding-block:44px;align-self:center}header p{margin:0 0 10px;font-weight:500}header .q{font:400 18px/1.55 "Source Serif 4",Georgia,serif;margin:18px 0 0}
@@ -46,17 +40,24 @@ button.utama{background:var(--m);border-color:var(--m);color:#fff;font-weight:80
 .cek svg{width:64px;height:92px;display:block}.cek path{fill:none;stroke:var(--t);stroke-width:2}.cek circle{fill:none}.cek text{font:800 22px "Schibsted Grotesk",sans-serif;fill:var(--t);text-anchor:middle}
 .cek :checked+svg path{fill:var(--m);stroke:var(--m)}.cek :checked+svg circle{fill:#f5c46b}.cek :checked+svg text{fill:#fff}.cek :focus-visible+svg{outline:3px solid var(--t);border-radius:8px}
 @media(max-width:600px){.hari{grid-template-columns:64px minmax(0,1fr)}.hari>div:last-child{grid-column:2}}
+.lanjut{background:var(--p);color:var(--d);border-radius:16px;padding:22px 24px;margin-top:10px}.lanjut h2{font-size:22px;margin:0 0 6px}.lanjut p{margin:0 0 16px;max-width:60ch}.lanjut button{border-color:var(--d);color:var(--d);background:none}.lanjut .utama{background:var(--d);color:#fff}
+.cat a,#isi a{color:var(--t);text-underline-offset:3px}#isi a{display:inline-block;padding:10px 0;font-size:16px}
 .ak{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.cat{font-size:16px;color:var(--soft);max-width:66ch;margin:26px 0 0}
 #jurnal h2{margin-top:36px}#jurnal h3{font-size:16px;margin:18px 0 4px;color:var(--t)}#jurnal p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:68ch}
 #st{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--d);color:#fff;border-radius:22px;padding:10px 18px;font-size:15px;max-width:92vw;display:flex;gap:12px;align-items:center;box-shadow:0 0 0 1.5px #fff6;z-index:9}#st button{min-height:36px;padding:4px 14px;color:#fff;border-color:#fff}
 footer{background:var(--d);color:#fff;padding-block:26px;font-size:16px}footer p{margin:0;max-width:66ch}
-@media print{nav,header,footer,.ak,.cat,#st,form{display:none!important}body{background:#fff;color:#000}main{padding:0}#jurnal h2,#jurnal h3{color:#000;break-after:avoid}}
+@media print{header,footer,.ak,.cat,#st,form{display:none!important}body{background:#fff;color:#000}main{padding:0}#jurnal h2,#jurnal h3{color:#000;break-after:avoid}}
 </style>
 <main class="w"><form id="f" autocomplete="off"></form>
 <section id="jurnal" hidden><div id="isi"></div>
-<div class="ak"><button class="utama" id="pdf" type="button">Simpan sebagai PDF</button><button id="salin" type="button">Salin semua tulisan</button><button id="hapus" type="button">Hapus semua</button></div></section>
-<p class="cat" id="cat">Tersimpan otomatis di perangkat ini saja dan tidak dikirim ke siapa pun, termasuk penulis buku. Browser dapat menghapusnya sewaktu-waktu, jadi buka Jurnalku dan simpan salinannya setelah selesai. Jika memakai perangkat bersama, hapus tulisanmu sebelum pergi.</p></main>
+<div class="ak"><button class="utama" id="pdf" type="button">Unduh PDF</button><button id="salin" type="button">Salin semua tulisan</button><button id="hapus" type="button">Hapus semua</button></div></section>
+<p class="cat" id="cat">Tersimpan otomatis di perangkat ini saja dan tidak dikirim ke siapa pun, termasuk penulis buku. Browser dapat menghapusnya sewaktu-waktu, jadi <a href="#jurnal" id="kj">buka jurnalmu</a> dan unduh salinannya setelah selesai. Jika memakai perangkat bersama, hapus tulisanmu sebelum pergi.</p></main>
 <footer><div class="w"><p>Pendamping buku <em>Sifat Manusia menurut Al-Qur’an</em> karya Ferry Yulianto, S.S., M.Si (Han).</p></div></footer>
+<style>
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--p);color:var(--d)}dialog[open]{display:grid;align-items:center}
+dialog>div{max-width:560px;margin:auto;padding:28px 24px;text-align:center}dialog img{width:100%;max-width:380px;height:auto}dialog p{margin:16px 0 26px;font-size:19px}dialog button{border-color:var(--d);color:var(--d)}
+</style>
+<dialog id="tamat" aria-labelledby="tj"><div><img id="tg" alt="" width="880" height="520"><h1 id="tj">Tulisanmu tersimpan</h1><p id="tp"></p><button type="button" id="ubah">Ubah jawabanku</button></div></dialog>
 <div id="st" class="ui" role="status" hidden></div>
 <script>
 {
@@ -79,24 +80,43 @@ const tinggi=e=>{e.style.height='auto';e.style.height=e.scrollHeight+3+'px'};
 const ta=(id,l,ph)=>`<label for="${id}">${l}</label><textarea id="${id}" rows="2" placeholder="${esc(ph||'')}">${esc(D[id]||'')}</textarea>`;
 const kolom=([id,l,ph,c])=>c?`<div><label for="${id}">${l}</label><div class="chips">${c.map(x=>`<button type="button" data-ke="${id}" aria-pressed="${D[id]===x}">${x}</button>`).join('')}</div><input type="text" id="${id}" placeholder="${esc(ph)}" value="${esc(D[id]||'')}"></div>`:`<div>${ta(id,l,ph)}</div>`;
 const hari=n=>Array.from({length:n},(_,i)=>i+1).map(i=>`<div class="hari"><label class="cek"><input type="checkbox" id="b4_c${i}" aria-label="Hari ${i} selesai" ${D['b4_c'+i]?'checked':''}><svg viewBox="0 0 64 92" aria-hidden="true"><path d="M3 89V42C3 24 20 20 32 3C44 20 61 24 61 42V89Z"/><circle cx="32" cy="34" r="8"/><text x="32" y="72">${i}</text></svg></label><div>${ta('b4_u'+i,'Usaha hari ke-'+i)}</div><div>${ta('b4_l'+i,'Pelajaran')}</div></div>`).join('');
+// PDF: tiap halaman digambar di kanvas supaya emoji dan huruf Arab pembaca tetap tampil
+const WARNA=[['#4a1f1a','#b5482b','#f6d8bd'],['#141d3f','#33508f','#f3cdb8'],['#26101f','#a82f38','#f2c3a2'],['#0d3331','#1f6b5c','#f4e6b4']];
+async function buatPDF(){
+ const W=1240,H=1754,M=120,G='"Schibsted Grotesk",Arial,sans-serif',S='"Source Serif 4",Georgia,serif',hal=[];let c,x,y;
+ try{await Promise.all([document.fonts.load('800 40px "Schibsted Grotesk"'),document.fonts.load('400 30px "Source Serif 4"')])}catch{}
+ const baru=()=>{c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='alphabetic';hal.push(c);y=M+20};
+ const potong=(t,f,l)=>{x.font=f;const o=[];for(const p of String(t).split('\n')){let b='';for(let w of p.split(' ')){const n=b?b+' '+w:w;if(x.measureText(n).width<=l){b=n;continue}if(b)o.push(b);b='';for(const h of w){if(x.measureText(b+h).width>l){o.push(b);b=''}b+=h}}o.push(b)}return o};
+ const tulis=(t,f,w,tb,l=W-2*M,sisa=0)=>{const b=potong(t,f,l);if(y+tb+sisa>H-150)baru();for(const q of b){if(y+tb>H-150)baru();x.font=f;x.fillStyle=w;y+=tb;x.fillText(q,M,y)}};
+ baru();x.fillStyle=WARNA[1][2];x.fillRect(0,0,W,470);
+ const im=new Image;im.src=IMG[1];await im.decode();x.drawImage(im,250,0,500,591,W-M-330,470-402,340,402);
+ x.fillStyle=WARNA[1][0];x.font='800 76px '+G;x.fillText('Jurnal',M,215);x.fillText('Renunganku',M,298);x.font='400 30px '+S;x.fillText('Sifat Manusia menurut Al-Qur’an',M,360);x.fillText(new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),M,404);y=510;
+ for(const {b,r} of data()){const i=BAB.indexOf(b),[d,m,p]=WARNA[i];if(y>H-480)baru();y+=30;const j=potong(b.n,'800 38px '+G,W-2*M-60),t=74+j.length*46;x.fillStyle=p;x.beginPath();x.rect(M,y,W-2*M,t+16);x.fill();x.fillStyle=m;x.font='800 25px '+G;x.fillText('Bab '+(i+1),M+30,y+44);x.fillStyle=d;x.font='800 38px '+G;j.forEach((q,n)=>x.fillText(q,M+30,y+92+n*46));y+=t+30;
+  for(const [l,v] of r){tulis(l,'800 27px '+G,m,42,W-2*M,50);y+=2;tulis(v,'400 30px '+S,'#1b2030',46);y+=22}}
+ hal.forEach((k,i)=>{const z=k.getContext('2d');z.fillStyle='#5b6070';z.font='500 22px '+G;z.fillText('ferryyulianto.github.io/jendela-renungan',M,H-80);z.textAlign='right';z.fillText((i+1)+' / '+hal.length,W-M,H-80)});
+ const e=new TextEncoder,out=[],pos=[];let n=0;const tb=v=>{const u=typeof v==='string'?e.encode(v):v;out.push(u);n+=u.length},ob=(k,v)=>{pos[k]=n;tb(k+' 0 obj\n');[].concat(v).forEach(tb);tb('\nendobj\n')};
+ tb('%PDF-1.4\n');ob(1,'<</Type/Catalog/Pages 2 0 R>>');ob(2,`<</Type/Pages/Count ${hal.length}/Kids[${hal.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`);
+ for(let i=0;i<hal.length;i++){const k=3+i*3,g=new Uint8Array(await(await new Promise(q=>hal[i].toBlob(q,'image/jpeg',.88))).arrayBuffer()),q='q 595 0 0 842 0 0 cm /I Do Q';ob(k,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${k+1} 0 R>>>>/Contents ${k+2} 0 R>>`);ob(k+1,[`<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${g.length}>>\nstream\n`,g,'\nendstream']);ob(k+2,`<</Length ${q.length}>>\nstream\n${q}\nendstream`)}
+ const a=n,N=pos.length;tb(`xref\n0 ${N}\n0000000000 65535 f \n`+pos.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${a}\n%%EOF`);
+ return new Blob(out,{type:'application/pdf'})}
 const kini=()=>{const h=location.hash.slice(1);return h==='jurnal'||BAB.some(b=>b.id===h)?h:'bab-1'};
 const data=()=>BAB.map(b=>{const r=b.f.map(([id,l])=>[l,D[id]]);for(let i=1;i<=(b.hari||0);i++){const x=[D['b4_u'+i]&&'Usaha: '+D['b4_u'+i],D['b4_l'+i]&&'Pelajaran: '+D['b4_l'+i]].filter(Boolean).join('\n');if(x||D['b4_c'+i])r.push(['Hari ke-'+i+(D['b4_c'+i]?' (selesai)':''),x||'Selesai dilakukan.'])}return{b,r:r.filter(x=>x[1]&&String(x[1]).trim())}}).filter(x=>x.r.length);
-function jurnal(){const d=data();$('isi').innerHTML=d.length?d.map(({b,r})=>`<h2>${b.n}</h2>${r.map(([l,t])=>`<h3>${l}</h3><p>${esc(t)}</p>`).join('')}`).join(''):'<h2>Jurnalmu masih kosong</h2><p>Pilih salah satu bab di atas dan mulai dari satu kalimat saja.</p>';$('hapus').disabled=$('salin').disabled=$('pdf').disabled=!d.length;$('pdf').hidden=self!==top}
+function jurnal(){const d=data();$('isi').innerHTML=d.length?d.map(({b,r})=>`<h2>${b.n}</h2>${r.map(([l,t])=>`<h3>${l}</h3><p>${esc(t)}</p>`).join('')}<a class="ui" href="#${b.id}">Ubah jawaban ini</a>`).join(''):'<h2>Jurnalmu masih kosong</h2><p>Mulai dari satu kalimat saja.</p><a class="ui" href="#bab-1">Buka latihan Bab 1</a>';$('hapus').disabled=$('salin').disabled=$('pdf').disabled=!d.length;$('pdf').hidden=self!==top}
 function tampil(){
  const v=kini(),k=BAB.findIndex(b=>b.id===v),b=BAB[k];document.body.dataset.v=v;yakin=0;$('hapus').textContent='Hapus semua';
- $('nav').innerHTML=BAB.map((x,i)=>`<a href="#${x.id}" ${x.id===v?'aria-current="page"':''}>Bab ${i+1}</a>`).join('')+`<a href="#jurnal" ${b?'':'aria-current="page"'}>Jurnalku</a>`;
- $('gbr').src=IMG[b?k:1];$('kick').textContent=b?`Bab ${k+1}: ${b.n}`:'Semua tulisanmu di satu tempat';$('judul').textContent=b?'Jendela Renungan':'Jurnalku';$('q').textContent=b?b.q:'Baca kembali, lalu simpan atau salin untuk disimpan di tempat lain.';
+ $('gbr').src=IMG[b?k:1];$('kick').textContent=b?`Bab ${k+1}: ${b.n}`:'Semua tulisanmu di satu tempat';$('judul').textContent=b?'Jendela Renungan':'Jurnalku';$('q').textContent=b?b.q:'Baca kembali, lalu unduh sebagai PDF supaya tidak hilang.';
  $('f').hidden=!b;$('jurnal').hidden=!!b;
- if(b){const biasa=b.f.map(kolom).join('');$('f').innerHTML=`<h2 style="margin:0">${b.h}</h2><div class="${b.g?'g2':''}" style="display:grid;gap:22px">${biasa}</div>${b.hari?'<p style="margin:0">Ketuk jendela bernomor setelah usaha hari itu selesai.</p>'+hari(b.hari):''}<div class="ak" style="margin:6px 0 0"><button type="button" class="utama" data-ke-hal="${BAB[k+1]?BAB[k+1].id:'jurnal'}">${BAB[k+1]?'Lanjut ke Bab '+(k+2):'Lihat Jurnalku'}</button></div>`;document.querySelectorAll('textarea').forEach(tinggi)}
+ if(b){const biasa=b.f.map(kolom).join('');$('f').innerHTML=`<h2 style="margin:0">${b.h}</h2><div class="${b.g?'g2':''}" style="display:grid;gap:22px">${biasa}</div>${b.hari?'<p style="margin:0">Ketuk jendela bernomor setelah usaha hari itu selesai.</p>'+hari(b.hari):''}<section class="lanjut">${BAB[k+1]?`<h2>Sudah selesai menulis?</h2><p>Tulisanmu tersimpan. Berikutnya di buku, Bab ${k+2}: ${BAB[k+1].n}.</p><button type="button" class="utama" id="baca">Lanjut membaca Bab ${k+2}</button>`:`<h2>Ini latihan terakhir</h2><p>Semua tulisanmu dari Bab 1 sampai Bab 4 terkumpul di jurnal dan bisa diunduh sebagai PDF.</p><button type="button" class="utama" data-ke-hal="jurnal">Lihat jurnalku</button>`}</section>`;document.querySelectorAll('textarea').forEach(tinggi)}
  else jurnal();
- $('cat').hidden=false}
+ $('kj').hidden=false;$('cat').hidden=!b;document.title=b?`Jendela Renungan Bab ${k+1}`:'Jurnalku'}
 const catat=e=>{const t=e.target;if(!t.id)return;const v=t.type==='checkbox'?t.checked:t.value;if(v)D[t.id]=v;else delete D[t.id];if(t.tagName==='TEXTAREA')tinggi(t);document.querySelectorAll(`[data-ke="${t.id}"]`).forEach(b=>b.setAttribute('aria-pressed',b.textContent===v));simpan();clearTimeout(tm);tm=setTimeout(()=>pesan(bisa?'Tersimpan di perangkat ini':'Browser ini tidak mengizinkan penyimpanan. Salin tulisanmu dari Jurnalku sebelum menutup halaman.'),700)};
 $('f').addEventListener('input',catat);$('f').addEventListener('submit',e=>e.preventDefault());
-$('f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ke){const i=$(b.dataset.ke);i.value=i.value===b.textContent?'':b.textContent;i.dispatchEvent(new Event('input',{bubbles:true}))}if(b.dataset.keHal)location.hash=b.dataset.keHal});
-$('pdf').onclick=()=>print();
+$('f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ke){const i=$(b.dataset.ke);i.value=i.value===b.textContent?'':b.textContent;i.dispatchEvent(new Event('input',{bubbles:true}))}if(b.dataset.keHal)location.hash=b.dataset.keHal;if(b.id==='baca'){const k=BAB.findIndex(x=>x.id===kini());simpan();clearTimeout(tm);$('st').hidden=true;$('tg').src=IMG[k];$('tj').textContent=bisa?'Tulisanmu tersimpan':'Salin tulisanmu dulu';$('tp').textContent=bisa?`Tutup halaman ini, lalu buka kembali bukumu dan lanjutkan membaca Bab ${k+2}: ${BAB[k+1].n}.`:'Browser ini tidak mengizinkan penyimpanan, jadi tulisanmu akan hilang saat halaman ditutup.';$('tamat').showModal();if(bisa)window.close()}});
+$('ubah').onclick=()=>$('tamat').close();
+$('pdf').onclick=async()=>{const t=$('pdf');t.disabled=true;t.textContent='Menyiapkan PDF…';try{const b=await buatPDF(),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='Jurnal Jendela Renungan.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);pesan('PDF diunduh. Cek folder Unduhan.')}catch{pesan('PDF gagal dibuat. Coba salin tulisanmu.')}t.disabled=false;t.textContent='Unduh PDF'};
 $('salin').onclick=async()=>{const t='JENDELA RENUNGAN\nSifat Manusia menurut Al-Qur’an\n\n'+data().map(({b,r})=>b.n.toUpperCase()+'\n'+r.map(([l,x])=>l+'\n'+x).join('\n\n')).join('\n\n\n');try{await navigator.clipboard.writeText(t);pesan('Tulisan disalin. Tempel di aplikasi catatanmu.')}catch{const r=document.createRange();r.selectNodeContents($('isi'));getSelection().removeAllRanges();getSelection().addRange(r);pesan('Tulisan sudah dipilih. Tekan lama lalu Salin.')}};
 $('hapus').onclick=()=>{if(!yakin){yakin=1;$('hapus').textContent='Ya, hapus semuanya';return}const lama=D;D={};simpan();tampil();pesan('Semua tulisan dihapus.',['Batalkan',()=>{D=lama;simpan();tampil();$('st').hidden=true}])};
-addEventListener('hashchange',()=>{tampil();scrollTo(0,0)});addEventListener('beforeprint',jurnal);addEventListener('storage',e=>{if(e.key===K&&!/TEXTAREA|INPUT/.test(document.activeElement?.tagName)){D=muat();tampil()}});
+addEventListener('hashchange',()=>{if($('tamat').open)$('tamat').close();tampil();scrollTo(0,0)});addEventListener('beforeprint',jurnal);addEventListener('storage',e=>{if(e.key===K&&!/TEXTAREA|INPUT/.test(document.activeElement?.tagName)){D=muat();tampil()}});
 const mulai=d=>{D=Object.assign({},d?.D,muat());tampil()};
 window.claude?.hot?.snapshot?.(()=>({D}));window.claude?.hot?.ready?window.claude.hot.ready(mulai):mulai(window.claude?.hot?.data);
 }
